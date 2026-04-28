@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heroes of India – The Brave Souls Who Built a Nation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark: #E07000;
+  --white: #F5F0E8;
+  --green: #138808;
+  --green-light: #1FAD0A;
+  --navy: #000080;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --ink: #1A0A00;
+  --paper: #F2E8D5;
+  --paper-dark: #E8D5B0;
+  --ashoka: #4169E1;
+
+  --bg: #0D0800;
+  --bg2: #1A1000;
+  --surface: #241500;
+  --surface2: #301A00;
+  --text: #F2E8D5;
+  --text-muted: #B8956A;
+  --border: rgba(212,175,55,0.2);
+}
+[data-theme="light"] {
+  --bg: #FAF3E0;
+  --bg2: #F0E6C8;
+  --surface: #EDD9A3;
+  --surface2: #E0C87A;
+  --text: #1A0A00;
+  --text-muted: #7A5020;
+  --border: rgba(180,120,30,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(13,8,0,0.95), transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.05em;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--saffron); }
+.nav-controls { display: flex; gap: 0.75rem; align-items: center; }
+.btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+.btn-icon:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+/* HERO SECTION */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,153,51,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(19,136,8,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(0,0,128,0.1) 0%, transparent 60%);
+}
+.chakra-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(70vw, 600px);
+  height: min(70vw, 600px);
+  opacity: 0.04;
+  animation: spin 80s linear infinite;
+}
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+.tricolor-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--saffron) 33.3%, var(--white) 33.3% 66.6%, var(--green) 66.6%);
+}
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s ease forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s ease forwards;
+}
+.hero-title span { color: var(--saffron); }
+.hero-subtitle {
+  max-width: 600px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s ease forwards;
+}
+.hero-cta {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.9s ease forwards;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  color: white;
+  border: none;
+  padding: 0.9rem 2.5rem;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(255,153,51,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,153,51,0.5); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.9rem 2.5rem;
+  border-radius: 4px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--saffron); color: var(--saffron); }
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 1.5s ease forwards; opacity: 0;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--saffron), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.6); opacity: 0.4; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION COMMON */
+section { padding: 5rem 2rem; }
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 550px;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+}
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  margin: 1rem 0 2rem;
+}
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* SEARCH & FILTER */
+.controls-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-wrap {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.search-wrap input:focus { border-color: var(--saffron); }
+.search-wrap::before {
+  content: '🔍';
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+}
+.filter-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filter-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--saffron);
+  border-color: var(--saffron);
+  color: white;
+}
+
+/* HERO CARDS */
+.heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold), var(--green));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  transform-origin: left;
+}
+.hero-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(255,153,51,0.15); border-color: rgba(255,153,51,0.4); }
+.hero-card:hover::before { transform: scaleX(1); }
+.card-img {
+  width: 100%; height: 220px; object-fit: cover;
+  filter: sepia(40%) brightness(0.85) contrast(1.1);
+  transition: filter 0.4s;
+}
+.hero-card:hover .card-img { filter: sepia(10%) brightness(0.95) contrast(1.1); }
+.card-body { padding: 1.5rem; }
+.card-category {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--saffron);
+  margin-bottom: 0.5rem;
+}
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.card-years { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.25rem; }
+.btn-read {
+  background: transparent;
+  border: 1px solid var(--saffron);
+  color: var(--saffron);
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-read:hover { background: var(--saffron); color: white; }
+.no-results { text-align: center; color: var(--text-muted); padding: 4rem; font-size: 1rem; }
+
+/* TIMELINE */
+.timeline-section { background: var(--bg2); }
+.timeline { position: relative; padding: 2rem 0; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--saffron) 10%, var(--gold) 50%, var(--green) 90%, transparent);
+  transform: translateX(-50%);
+}
+.tl-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  align-items: flex-start;
+}
+.tl-item:nth-child(even) { flex-direction: row-reverse; }
+.tl-content {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  max-width: calc(50% - 3rem);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.tl-content:hover { border-color: var(--saffron); transform: scale(1.02); }
+.tl-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--saffron);
+  margin-bottom: 0.4rem;
+}
+.tl-event { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.tl-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+.tl-dot {
+  position: absolute;
+  left: 50%;
+  top: 1.5rem;
+  transform: translateX(-50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--saffron);
+  border: 3px solid var(--bg2);
+  box-shadow: 0 0 15px var(--saffron);
+  z-index: 2;
+}
+.tl-spacer { flex: 1; max-width: calc(50% - 3rem); }
+
+/* QUOTES */
+.quotes-section { text-align: center; overflow: hidden; }
+.quote-carousel { position: relative; min-height: 200px; }
+.quote-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s, transform 0.7s;
+  pointer-events: none;
+}
+.quote-slide.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 6rem;
+  line-height: 0;
+  color: var(--saffron);
+  opacity: 0.3;
+  margin-bottom: 1rem;
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  color: var(--text);
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.quote-author { font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); }
+.quote-nav { display: flex; gap: 0.5rem; justify-content: center; margin-top: 2rem; }
+.q-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  border: none;
+}
+.q-dot.active { background: var(--saffron); transform: scale(1.3); }
+
+/* AUDIO PLAYER */
+.audio-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  min-width: 280px;
+}
+.audio-info { display: flex; flex-direction: column; flex: 1; }
+.audio-title { font-size: 0.7rem; font-weight: 600; color: var(--text); letter-spacing: 0.05em; }
+.audio-sub { font-size: 0.62rem; color: var(--text-muted); }
+.audio-controls { display: flex; align-items: center; gap: 0.75rem; }
+.play-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  border: none;
+  color: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.play-btn:hover { transform: scale(1.1); }
+.vol-wrap { display: flex; align-items: center; gap: 0.4rem; }
+.vol-icon { font-size: 0.8rem; color: var(--text-muted); }
+input[type=range].vol {
+  -webkit-appearance: none;
+  width: 60px; height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range].vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--saffron);
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  max-width: 750px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9) translateY(30px);
+  transition: transform 0.4s;
+}
+.modal-overlay.open .modal { transform: scale(1) translateY(0); }
+.modal-header {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+.modal-header img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: sepia(30%) brightness(0.7);
+}
+.modal-header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg2) 0%, transparent 60%);
+}
+.modal-header-info {
+  position: absolute;
+  bottom: 1.5rem; left: 2rem;
+}
+.modal-category { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.4rem; }
+.modal-name { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: white; }
+.modal-years { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+}
+.modal-close:hover { background: var(--saffron); }
+.modal-body { padding: 2rem; }
+.modal-section { margin-bottom: 2rem; }
+.modal-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--saffron);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-section p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+.modal-quote {
+  background: var(--surface);
+  border-left: 3px solid var(--saffron);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--text);
+  font-size: 1rem;
+  margin: 1rem 0;
+}
+.modal-timeline { list-style: none; }
+.modal-timeline li {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}
+.modal-timeline li span:first-child {
+  color: var(--saffron);
+  font-weight: 600;
+  min-width: 50px;
+}
+.modal-timeline li span:last-child { color: var(--text-muted); }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+.footer-tagline { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+.footer-tricolor {
+  width: 60px; height: 4px;
+  background: linear-gradient(90deg, var(--saffron) 33.3%, white 33.3% 66.6%, var(--green) 66.6%);
+  margin: 0 auto 1.5rem;
+  border-radius: 2px;
+}
+.footer-copy { color: var(--text-muted); font-size: 0.78rem; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .timeline::before { left: 20px; }
+  .tl-item, .tl-item:nth-child(even) { flex-direction: column; padding-left: 3rem; }
+  .tl-dot { left: 20px; }
+  .tl-content, .tl-spacer { max-width: 100%; }
+  .tl-spacer { display: none; }
+  .audio-bar { min-width: unset; width: calc(100% - 2rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🇮🇳 Heroes of India</div>
+  <ul class="nav-links">
+    <li><a href="#heroes">Heroes</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+  </ul>
+  <div class="nav-controls">
+    <button class="btn-icon" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="tricolor-bar"></div>
+  <!-- Chakra SVG background -->
+  <svg class="chakra-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" stroke="#D4AF37" stroke-width="2"/>
+    <circle cx="100" cy="100" r="70" stroke="#D4AF37" stroke-width="1"/>
+    <circle cx="100" cy="100" r="10" fill="#D4AF37"/>
+    <g stroke="#D4AF37" stroke-width="1">
+      <!-- 24 spokes -->
+      <script>for(let i=0;i<24;i++){const a=i*15*Math.PI/180;document.currentScript.insertAdjacentHTML('afterend',`<line x1="100" y1="100" x2="${100+90*Math.cos(a)}" y2="${100+90*Math.sin(a)}"/>`)}</script>
+    </g>
+  </svg>
+  <div style="position:relative;z-index:1">
+    <p class="hero-eyebrow">Since 1857 · Until 1947 · Forever in Memory</p>
+    <h1 class="hero-title">The Brave Souls<br>Who <span>Built India</span></h1>
+    <p class="hero-subtitle">Honor the extraordinary men and women who sacrificed everything so that a billion lives could be free. Their courage lives on.</p>
+    <div class="hero-cta">
+      <a href="#heroes" class="btn-primary">Meet the Heroes</a>
+      <a href="#timeline" class="btn-secondary">View Timeline</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- HEROES SECTION -->
+<section id="heroes">
+  <div class="container">
+    <p class="section-label">Freedom Fighters</p>
+    <h2 class="section-title">Pillars of Independence</h2>
+    <div class="gold-divider"></div>
+    <p class="section-subtitle">Discover the lives, struggles, and sacrifices of those who dared to dream of a free India.</p>
+
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <input type="text" id="heroSearch" placeholder="Search heroes by name or role…">
+      </div>
+      <div class="filter-btns">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Revolutionary">Revolutionary</button>
+        <button class="filter-btn" data-filter="Political Leader">Political Leader</button>
+        <button class="filter-btn" data-filter="Social Reformer">Social Reformer</button>
+        <button class="filter-btn" data-filter="Military Leader">Military Leader</button>
+      </div>
+    </div>
+
+    <div class="heroes-grid" id="heroesGrid"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="container">
+    <p class="section-label">History Unfolded</p>
+    <h2 class="section-title">Road to Independence</h2>
+    <div class="gold-divider"></div>
+    <p class="section-subtitle">Key events from the first sparks of resistance to the dawn of freedom.</p>
+    <div class="timeline" id="timelineEl"></div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="quotes-section" id="quotes">
+  <div class="container">
+    <p class="section-label">Words That Ignited a Nation</p>
+    <h2 class="section-title">Immortal Voices</h2>
+    <div class="gold-divider" style="margin:1rem auto 2rem"></div>
+    <div class="quote-carousel" id="quoteCarousel" style="min-height:280px"></div>
+    <div class="quote-nav" id="quoteNav"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Heroes of India</div>
+  <p class="footer-tagline">Remembering the brave souls who built a nation.</p>
+  <div class="footer-tricolor"></div>
+  <p class="footer-copy">Jai Hind 🇮🇳 · Built with reverence for India's freedom fighters</p>
+</footer>
+
+<!-- AUDIO PLAYER -->
+<div class="audio-bar" id="audioBar">
+  <div class="audio-info">
+    <span class="audio-title">Vande Mataram — Instrumental</span>
+    <span class="audio-sub">Patriotic Theme</span>
+  </div>
+  <div class="audio-controls">
+    <div class="vol-wrap">
+      <span class="vol-icon">🔊</span>
+      <input type="range" class="vol" id="volControl" min="0" max="1" step="0.05" value="0.4">
+    </div>
+    <button class="play-btn" id="playBtn" title="Play/Pause">▶</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalEl">
+    <div class="modal-header">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-header-overlay"></div>
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-header-info">
+        <p class="modal-category" id="modalCategory"></p>
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-years" id="modalYears"></p>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ======================== DATA ========================
+const HEROES = [
+  {
+    id: 1,
+    name: "Mahatma Gandhi",
+    years: "1869 – 1948",
+    category: "Political Leader",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/440px-Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+    short: "Father of the Nation who led India to independence through non-violent civil disobedience.",
+    quote: "Be the change you wish to see in the world.",
+    early: "Born on October 2, 1869, in Porbandar, Gujarat, Mohandas Karamchand Gandhi grew up in a devout Hindu family. He studied law in London and later worked as a lawyer in South Africa, where he first developed his philosophy of non-violent resistance (Satyagraha) against racial discrimination.",
+    struggles: "Gandhi faced imprisonment multiple times by British authorities, endured long hunger fasts, and witnessed the partition of India which deeply pained him. He fought against untouchability, communal violence, and British imperialism simultaneously.",
+    role: "Gandhi led landmark movements including the Non-Cooperation Movement (1920), the Civil Disobedience Movement (1930 Dandi March), and the Quit India Movement (1942). His doctrine of Ahimsa and Satyagraha became the cornerstone of India's independence struggle.",
+    timeline: [
+      ["1915", "Returned to India from South Africa"],
+      ["1919", "Led protests against Rowlatt Act"],
+      ["1920", "Launched Non-Cooperation Movement"],
+      ["1930", "Led the historic Dandi Salt March"],
+      ["1942", "Started Quit India Movement"],
+      ["1947", "India gained independence"],
+      ["1948", "Assassinated on January 30"]
+    ]
+  },
+  {
+    id: 2,
+    name: "Bhagat Singh",
+    years: "1907 – 1931",
+    category: "Revolutionary",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Bhagat_Singh_1929.jpg/440px-Bhagat_Singh_1929.jpg",
+    short: "Revolutionary martyr who embraced death at 23 shouting 'Inquilab Zindabad' — Long Live the Revolution.",
+    quote: "They may kill me, but they cannot kill my ideas. They can crush my body, but they will not be able to crush my spirit.",
+    early: "Born on September 28, 1907, in Lyallpur (now Pakistan), Bhagat Singh was influenced by revolutionary ideas from childhood. He witnessed the Jallianwala Bagh massacre at age 12 and vowed to fight British rule. He studied at National College, Lahore, immersing himself in socialist and anarchist literature.",
+    struggles: "Bhagat Singh was arrested multiple times and spent his last years in prison. He conducted a 116-day hunger strike to protest the colonial prison system's mistreatment of Indian political prisoners, refusing all attempts to save his life.",
+    role: "He co-founded the Hindustan Socialist Republican Association (HSRA). His throwing of non-lethal bombs in the Central Legislative Assembly (1929) to protest oppressive laws made global headlines. He was hanged on March 23, 1931, becoming India's most iconic revolutionary martyr.",
+    timeline: [
+      ["1919", "Jallianwalla Bagh massacre shapes his worldview"],
+      ["1926", "Founded Naujawan Bharat Sabha"],
+      ["1928", "Shot British officer John Saunders in retaliation for Lala Lajpat Rai's death"],
+      ["1929", "Threw bombs in Central Legislative Assembly"],
+      ["1930", "Began hunger strike in prison"],
+      ["1931", "Hanged at Lahore Central Jail on March 23"]
+    ]
+  },
+  {
+    id: 3,
+    name: "Subhas Chandra Bose",
+    years: "1897 – 1945",
+    category: "Military Leader",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Subhas_Chandra_Bose_NRB.jpg/440px-Subhas_Chandra_Bose_NRB.jpg",
+    short: "Netaji who raised the Indian National Army and declared, 'Give me blood, and I shall give you freedom.'",
+    quote: "Give me blood, and I shall give you freedom!",
+    early: "Born on January 23, 1897, in Cuttack, Orissa, Bose excelled academically and ranked fourth in the Indian Civil Service examination, but resigned to join the independence movement. He was deeply influenced by Swami Vivekananda's philosophy of fearless action.",
+    struggles: "Bose was imprisoned eleven times by the British. He escaped house arrest in 1941 by disguising himself and undertook an extraordinary journey through Afghanistan to Nazi Germany and then to Japan to seek support for India's independence.",
+    role: "As President of the Indian National Congress (1938–39) and founder of the Forward Bloc, Bose pursued an aggressive path to independence. He formed the Indian National Army (Azad Hind Fauj) in Southeast Asia, recruiting over 85,000 soldiers with the battle cry 'Jai Hind'.",
+    timeline: [
+      ["1920", "Topped ICS exam but resigned to join freedom movement"],
+      ["1928", "Elected President of Indian National Congress"],
+      ["1941", "Escaped house arrest, fled to Germany"],
+      ["1943", "Formed Azad Hind Government in exile"],
+      ["1944", "INA reached Indian soil at Imphal-Kohima"],
+      ["1945", "Died in a plane crash in Taiwan"]
+    ]
+  },
+  {
+    id: 4,
+    name: "Rani Lakshmibai",
+    years: "1828 – 1858",
+    category: "Military Leader",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Lakshmibai%2C_the_Rani_of_Jhansi.jpg/440px-Lakshmibai%2C_the_Rani_of_Jhansi.jpg",
+    short: "The warrior queen of Jhansi who fought the British to her last breath, the symbol of Indian resistance.",
+    quote: "I shall not surrender my Jhansi.",
+    early: "Born as Manikarnika Tambe on November 19, 1828, in Varanasi, she was raised with sword fighting, horse riding, and archery — unusual for a girl of that era. She married Maharaja Gangadhar Rao of Jhansi in 1842 and became Queen Lakshmibai.",
+    struggles: "After her husband's death, the British used the Doctrine of Lapse to annex Jhansi, refusing to recognize her adopted son as heir. The Rani's petitions to the British were ignored, leaving her no choice but armed resistance.",
+    role: "During the 1857 Rebellion, Rani Lakshmibai emerged as one of the foremost leaders. She defended Jhansi with ferocity, escaped British siege with her son on her back, and continued fighting until she fell in the Battle of Kotah-ki-Serai on June 18, 1858.",
+    timeline: [
+      ["1842", "Married Maharaja Gangadhar Rao of Jhansi"],
+      ["1853", "Husband died; British annexed Jhansi"],
+      ["1857", "Led defense of Jhansi during the Great Rebellion"],
+      ["1858", "Defended Jhansi fort against British siege"],
+      ["1858", "Fell in battle at Kotah-ki-Serai, June 18"]
+    ]
+  },
+  {
+    id: 5,
+    name: "Sardar Vallabhbhai Patel",
+    years: "1875 – 1950",
+    category: "Political Leader",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Sardar_Patel.jpg/440px-Sardar_Patel.jpg",
+    short: "The Iron Man of India who unified 562 princely states into one nation after independence.",
+    quote: "Manpower without unity is not a strength unless it is harmonized and united properly, then it becomes a spiritual power.",
+    early: "Born on October 31, 1875, in Nadiad, Gujarat, Patel practiced law in Ahmedabad. He was deeply inspired by Gandhi's Satyagraha movements and became one of his most trusted lieutenants.",
+    struggles: "Patel faced immense opposition from princely rulers who were reluctant to join India. He had to use a combination of diplomacy, persuasion, and firm pressure to integrate the princely states, especially Hyderabad and Junagadh.",
+    role: "As the first Home Minister and Deputy Prime Minister of India, Patel successfully integrated 562 princely states into the Indian Union, an unprecedented feat in modern history. He also restructured the Indian civil services and police, earning the title 'Iron Man of India'.",
+    timeline: [
+      ["1917", "First major role organizing peasant protests in Kheda"],
+      ["1928", "Led Bardoli Satyagraha, given title 'Sardar'"],
+      ["1931", "Elected President of Indian National Congress"],
+      ["1947", "Became first Deputy PM and Home Minister"],
+      ["1947-49", "Integrated 562 princely states into India"],
+      ["1950", "Passed away on December 15"]
+    ]
+  },
+  {
+    id: 6,
+    name: "Bal Gangadhar Tilak",
+    years: "1856 – 1920",
+    category: "Political Leader",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Bal_Gangadhar_Tilak.jpg/440px-Bal_Gangadhar_Tilak.jpg",
+    short: "Lokmanya Tilak declared 'Swaraj is my birthright' and started the first mass movement against British rule.",
+    quote: "Swaraj is my birthright and I shall have it!",
+    early: "Born on July 23, 1856, in Ratnagiri, Maharashtra, Tilak was one of the first Indian leaders to advocate complete independence (Swaraj). He was a mathematician, teacher, journalist, and political leader who believed in assertive nationalism.",
+    struggles: "Tilak was tried for sedition multiple times and spent six years in prison in Mandalay, Burma, for his writings against British rule. He used newspapers, cultural festivals, and public speaking to build mass consciousness.",
+    role: "Tilak organized the Ganesh Chaturthi and Shivaji Jayanti celebrations to build nationalist sentiment. He founded influential newspapers like Kesari and Mahratta. He was a key figure in the Swadeshi Movement and influenced a generation of revolutionaries.",
+    timeline: [
+      ["1880", "Founded Deccan Education Society"],
+      ["1893", "Started public Ganesh Chaturthi celebrations"],
+      ["1896", "Founded Shivaji Jayanti festival"],
+      ["1908", "Sentenced to 6 years' imprisonment in Burma"],
+      ["1916", "Founded Home Rule League"],
+      ["1920", "Passed away on August 1"]
+    ]
+  },
+  {
+    id: 7,
+    name: "Dr. B.R. Ambedkar",
+    years: "1891 – 1956",
+    category: "Social Reformer",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Dr._Bhimrao_Ambedkar.jpg/440px-Dr._Bhimrao_Ambedkar.jpg",
+    short: "Father of the Indian Constitution who dedicated his life to fighting caste discrimination and uplifting millions.",
+    quote: "I measure the progress of a community by the degree of progress which women have achieved.",
+    early: "Born on April 14, 1891, in Mhow, Madhya Pradesh, Ambedkar was born into an untouchable (Dalit) family and faced severe discrimination throughout his education. Despite hardships, he earned multiple doctorates from Columbia University and the London School of Economics.",
+    struggles: "Ambedkar faced untouchability at every step — barred from water sources, forced to sit on the floor, denied accommodations. He organized the Mahad Satyagraha (1927) where Dalits asserted their right to drink from a public tank, burning the Manusmriti publicly.",
+    role: "As the chief architect of the Indian Constitution, Ambedkar enshrined fundamental rights, abolished untouchability, and provided reservations for marginalized communities. He founded political parties and converted to Buddhism in 1956 to protest caste oppression.",
+    timeline: [
+      ["1919", "Submitted evidence to Southborough Commission on behalf of Untouchables"],
+      ["1927", "Led Mahad Satyagraha for water rights"],
+      ["1932", "Signed Poona Pact with Gandhi"],
+      ["1947", "Appointed as Law Minister; chaired Constitution Drafting Committee"],
+      ["1950", "Indian Constitution came into effect"],
+      ["1956", "Converted to Buddhism with 500,000 followers"]
+    ]
+  },
+  {
+    id: 8,
+    name: "Sarojini Naidu",
+    years: "1879 – 1949",
+    category: "Social Reformer",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sarojini_Naidu_1930s.jpg/440px-Sarojini_Naidu_1930s.jpg",
+    short: "The Nightingale of India — poet, freedom fighter, and the first woman governor of an Indian state.",
+    quote: "We want deeper sincerity of motive, a greater courage in speech and earnestness in action.",
+    early: "Born on February 13, 1879, in Hyderabad, Sarojini Naidu was a gifted poet who began writing at age 12. She studied at King's College London and Girton College, Cambridge. Her poetry, celebrated for its lyrical beauty, won her the title 'Nightingale of India.'",
+    struggles: "Naidu actively participated in the Civil Disobedience Movement, the Quit India Movement, and was arrested multiple times. She fought not just for independence but for women's rights and communal harmony.",
+    role: "A close associate of Gandhi, Naidu led the famous Dharasana Salt Satyagraha in 1930. She participated in all three Round Table Conferences and was elected President of the Indian National Congress in 1925. After independence, she became the Governor of United Provinces.",
+    timeline: [
+      ["1905", "Joined Indian independence movement"],
+      ["1925", "Elected President of Indian National Congress"],
+      ["1930", "Led Dharasana Salt Satyagraha"],
+      ["1942", "Arrested during Quit India Movement"],
+      ["1947", "Appointed Governor of United Provinces"]
+    ]
+  }
+];
+
+const EVENTS = [
+  { year: "1857", event: "Indian Rebellion", desc: "The first major uprising against British rule, sparked by sepoys of the East India Company army. Called India's First War of Independence." },
+  { year: "1885", event: "Indian National Congress Founded", desc: "The INC was established in Bombay by A.O. Hume, providing a platform for political discourse and eventually leading the independence movement." },
+  { year: "1905", event: "Partition of Bengal & Swadeshi Movement", desc: "Lord Curzon's division of Bengal ignited massive protests and the Swadeshi Movement, promoting Indian goods and boycotting British products." },
+  { year: "1915", event: "Gandhi Returns to India", desc: "Mahatma Gandhi returned from South Africa, bringing his philosophy of Satyagraha and transforming the independence movement." },
+  { year: "1919", event: "Jallianwala Bagh Massacre", desc: "British General Dyer ordered troops to open fire on a peaceful gathering in Amritsar, killing over 1,000 people and galvanizing the nation." },
+  { year: "1920", event: "Non-Cooperation Movement", desc: "Gandhi launched the first mass civil disobedience movement, calling on Indians to boycott British institutions, goods, and honors." },
+  { year: "1930", event: "Dandi Salt March", desc: "Gandhi marched 241 miles to Dandi to make salt from seawater in defiance of the British Salt Tax, igniting the Civil Disobedience Movement." },
+  { year: "1931", event: "Bhagat Singh Martyrdom", desc: "Bhagat Singh, Rajguru, and Sukhdev were hanged on March 23, 1931, becoming immortal symbols of revolutionary sacrifice." },
+  { year: "1942", event: "Quit India Movement", desc: "Gandhi issued his 'Do or Die' call for the British to leave India immediately, leading to mass arrests and the largest protests of the freedom struggle." },
+  { year: "1945", event: "INA Trials", desc: "British trials of INA officers backfired spectacularly as the Indian public rallied in support, accelerating British plans to leave India." },
+  { year: "1947", event: "Independence at Midnight", desc: "On August 15, 1947, India gained independence. Nehru's 'Tryst with Destiny' speech rang out as the tricolor was raised over the Red Fort." }
+];
+
+const QUOTES = [
+  { text: "An eye for an eye only ends up making the whole world blind.", author: "Mahatma Gandhi" },
+  { text: "It is easy to kill individuals but you cannot kill the ideas. Great empires crumbled, while the ideas survived.", author: "Bhagat Singh" },
+  { text: "Freedom is not given — it is taken.", author: "Subhas Chandra Bose" },
+  { text: "Swaraj is my birthright and I shall have it!", author: "Bal Gangadhar Tilak" },
+  { text: "A nation's culture resides in the hearts and in the soul of its people.", author: "Mahatma Gandhi" },
+  { text: "I shall not surrender my Jhansi.", author: "Rani Lakshmibai" },
+  { text: "Every moment of my life I have worked for the uplift of my country.", author: "Sardar Vallabhbhai Patel" },
+  { text: "Life should be great rather than long.", author: "Dr. B.R. Ambedkar" }
+];
+
+// ======================== RENDER HEROES ========================
+function renderHeroes(filter = 'all', search = '') {
+  const grid = document.getElementById('heroesGrid');
+  const filtered = HEROES.filter(h => {
+    const matchFilter = filter === 'all' || h.category === filter;
+    const matchSearch = h.name.toLowerCase().includes(search.toLowerCase()) ||
+                        h.category.toLowerCase().includes(search.toLowerCase()) ||
+                        h.short.toLowerCase().includes(search.toLowerCase());
+    return matchFilter && matchSearch;
+  });
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results">No heroes found. Try a different search.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(h => `
+    <div class="hero-card" onclick="openModal(${h.id})">
+      <img class="card-img" src="${h.img}" alt="${h.name}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect fill=%22%23301A00%22 width=%22400%22 height=%22220%22/><text fill=%22%23FF9933%22 font-size=%2280%22 x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22>🏛️</text></svg>'">
+      <div class="card-body">
+        <p class="card-category">${h.category}</p>
+        <h3 class="card-name">${h.name}</h3>
+        <p class="card-years">${h.years}</p>
+        <p class="card-desc">${h.short}</p>
+        <button class="btn-read">Read More →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ======================== RENDER TIMELINE ========================
+function renderTimeline() {
+  const el = document.getElementById('timelineEl');
+  el.innerHTML = EVENTS.map((e, i) => `
+    <div class="tl-item">
+      ${i % 2 === 0 ? `
+        <div class="tl-content">
+          <div class="tl-year">${e.year}</div>
+          <div class="tl-event">${e.event}</div>
+          <div class="tl-desc">${e.desc}</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      ` : `
+        <div class="tl-spacer"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">${e.year}</div>
+          <div class="tl-event">${e.event}</div>
+          <div class="tl-desc">${e.desc}</div>
+        </div>
+      `}
+    </div>
+  `).join('');
+}
+
+// ======================== RENDER QUOTES ========================
+let currentQuote = 0;
+function renderQuotes() {
+  const carousel = document.getElementById('quoteCarousel');
+  const nav = document.getElementById('quoteNav');
+  carousel.innerHTML = QUOTES.map((q, i) => `
+    <div class="quote-slide ${i === 0 ? 'active' : ''}">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">${q.text}</p>
+      <span class="quote-author">— ${q.author}</span>
+    </div>
+  `).join('');
+  nav.innerHTML = QUOTES.map((_, i) => `
+    <button class="q-dot ${i === 0 ? 'active' : ''}" onclick="goQuote(${i})"></button>
+  `).join('');
+}
+function goQuote(idx) {
+  const slides = document.querySelectorAll('.quote-slide');
+  const dots = document.querySelectorAll('.q-dot');
+  slides[currentQuote].classList.remove('active');
+  dots[currentQuote].classList.remove('active');
+  currentQuote = idx;
+  slides[currentQuote].classList.add('active');
+  dots[currentQuote].classList.add('active');
+}
+setInterval(() => goQuote((currentQuote + 1) % QUOTES.length), 5000);
+
+// ======================== MODAL ========================
+function openModal(id) {
+  const h = HEROES.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('modalImg').src = h.img;
+  document.getElementById('modalImg').onerror = function(){ this.src = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='750' height='260'><rect fill='%23301A00' width='750' height='260'/><text fill='%23FF9933' font-size='100' x='50%25' y='55%25' text-anchor='middle'>🏛️</text></svg>"; };
+  document.getElementById('modalCategory').textContent = h.category;
+  document.getElementById('modalName').textContent = h.name;
+  document.getElementById('modalYears').textContent = h.years;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <h3>Early Life & Background</h3>
+      <p>${h.early}</p>
+    </div>
+    <div class="modal-section">
+      <h3>Struggles & Challenges</h3>
+      <p>${h.struggles}</p>
+    </div>
+    <div class="modal-section">
+      <h3>Role in Independence</h3>
+      <p>${h.role}</p>
+    </div>
+    <div class="modal-section">
+      <h3>Famous Quote</h3>
+      <div class="modal-quote">"${h.quote}"</div>
+    </div>
+    <div class="modal-section">
+      <h3>Timeline of Major Events</h3>
+      <ul class="modal-timeline">
+        ${h.timeline.map(([y, e]) => `<li><span>${y}</span><span>${e}</span></li>`).join('')}
+      </ul>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('modalClose').onclick = () => {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+};
+document.getElementById('modalOverlay').onclick = (e) => {
+  if (e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+};
+
+// ======================== SEARCH & FILTER ========================
+let activeFilter = 'all';
+document.getElementById('heroSearch').addEventListener('input', (e) => {
+  renderHeroes(activeFilter, e.target.value);
+});
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderHeroes(activeFilter, document.getElementById('heroSearch').value);
+  });
+});
+
+// ======================== THEME TOGGLE ========================
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.onclick = () => {
+  const html = document.documentElement;
+  if (html.dataset.theme === 'dark') {
+    html.dataset.theme = 'light';
+    themeBtn.textContent = '🌑';
+  } else {
+    html.dataset.theme = 'dark';
+    themeBtn.textContent = '🌙';
+  }
+};
+
+// ======================== AUDIO (Web Audio API) ========================
+let audioCtx = null, gainNode = null, osc = null, isPlaying = false;
+const playBtn = document.getElementById('playBtn');
+const volCtrl = document.getElementById('volControl');
+
+function buildPatrioticMusic() {
+  if (audioCtx) { audioCtx.close(); }
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = parseFloat(volCtrl.value);
+  gainNode.connect(audioCtx.destination);
+
+  // Create a reverb effect
+  const convolver = audioCtx.createConvolver();
+  const bufLen = audioCtx.sampleRate * 2;
+  const buf = audioCtx.createBuffer(2, bufLen, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < bufLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 2);
+  }
+  convolver.buffer = buf;
+  convolver.connect(gainNode);
+
+  const masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.4;
+  masterGain.connect(gainNode);
+  masterGain.connect(convolver);
+
+  // Notes: Vande Mataram melody (simplified)
+  const notes = [
+    261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25,
+    493.88, 440.00, 392.00, 349.23, 329.63, 293.66, 261.63, 246.94
+  ];
+  const dur = 0.6;
+  let t = audioCtx.currentTime + 0.1;
+
+  function playLoop() {
+    notes.forEach((freq, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t + i * dur);
+      g.gain.linearRampToValueAtTime(0.3, t + i * dur + 0.1);
+      g.gain.exponentialRampToValueAtTime(0.001, t + i * dur + dur * 0.9);
+      o.connect(g);
+      g.connect(masterGain);
+      o.start(t + i * dur);
+      o.stop(t + i * dur + dur);
+    });
+    // Add a low drone
+    const drone = audioCtx.createOscillator();
+    const droneG = audioCtx.createGain();
+    drone.type = 'triangle';
+    drone.frequency.value = 65.41;
+    droneG.gain.value = 0.05;
+    drone.connect(droneG);
+    droneG.connect(masterGain);
+    drone.start(t);
+    drone.stop(t + notes.length * dur + 0.5);
+    t += notes.length * dur;
+    if (isPlaying) setTimeout(playLoop, (notes.length * dur - 0.5) * 1000);
+  }
+  playLoop();
+}
+
+playBtn.onclick = () => {
+  if (!isPlaying) {
+    isPlaying = true;
+    playBtn.textContent = '⏸';
+    buildPatrioticMusic();
+  } else {
+    isPlaying = false;
+    playBtn.textContent = '▶';
+    if (audioCtx) { audioCtx.close(); audioCtx = null; }
+  }
+};
+volCtrl.oninput = () => {
+  if (gainNode) gainNode.gain.value = parseFloat(volCtrl.value);
+};
+
+// ======================== INIT ========================
+renderHeroes();
+renderTimeline();
+renderQuotes();
+</script>
+</body>
+</html>
